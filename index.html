@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les Potins de Bourges - Actu & Communauté</title>
+  <link rel="stylesheet" href="styls.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <svg width="38" height="38" viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00c6ff"/>
+              <stop offset="100%" stop-color="#0072ff"/>
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="48" fill="url(#logoGrad)"/>
+          <!-- Flèche vers le HAUT sans barre horizontale -->
+          <path d="M50 22 L72 52 L58 52 L58 78 L42 78 L42 52 L28 52 Z" fill="#ffffff"/>
+        </svg>
+        <span class="logo-title">Les Potins de Bourges</span>
+      </div>
+
+      <nav class="menu">
+        <ul>
+          <li><a href="#" class="tab-link active" data-category="tous">Tous</a></li>
+          <li><a href="#" class="tab-link" data-category="fetes">Fêtes</a></li>
+          <li><a href="#" class="tab-link" data-category="sport">Sport</a></li>
+          <li><a href="#" class="tab-link" data-category="blog">Blog</a></li>
+          <li><a href="#" class="tab-link" data-category="forum">Forum</a></li>
+          <li><a href="#" class="tab-link" data-category="soirees">Soirées</a></li>
+        </ul>
+      </nav>
+
+      <div class="user-actions">
+        <div id="user-profile-badge" class="profile-badge hidden">
+          <img id="user-avatar" src="" alt="Avatar" class="avatar-img">
+          <span id="user-name"></span>
+        </div>
+        <button id="btn-login" class="btn btn-outline">Se connecter</button>
+        <button id="btn-publier" class="btn btn-primary">➕ Publier un potin</button>
+      </div>
+    </div>
+
+    <!-- BARRE DE RECHERCHE -->
+    <div class="search-container">
+      <input type="search" id="recherche" placeholder="🔍 Rechercher des potins, photos, vidéos, Bourges Foot...">
+    </div>
+  </header>
+
+  <!-- BANNIÈRE DÉFILANTE AVEC IMAGES & INFOS -->
+  <div class="pub-banner"> <!--  1 -->
+    <div class="pub-track"> <!--  2 -->
+      
+      <div class="pub-card"> <!-- 3 -->
+        <img src="https://images.unsplash.com/photo-1548625361-188b0244498a?auto=format&fit=crop&w=600&q=80" alt="Cathédrale Bourges">
+        <div class="pub-info"> <!-- 4 -->
+          <span class="pub-tag">PATRIMOINE</span>
+          <h4>Cathédrale Saint-Étienne</h4>
+          <p>Illuminations magiques ce soir sur le parvis !</p>
+
+        </div> <!-- fin 4 -->
+      </div> <!-- fin 3-->
+
+      <div class="pub-card">
+        <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=600&q=80" alt="Bourges Foot 18">
+        <div class="pub-info">
+          <span class="pub-tag sport">BOURGES FOOT 18</span>
+          <h4>Victoire 3-1 à domicile !</h4>
+          <p>Le BF18 conserve la tête du classement.</p>
+        </div>
+      </div>
+
+      <div class="pub-card">
+        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80" alt="Soirée Bourges">
+        <div class="pub-info">
+          <span class="pub-tag soiree">SORTIES</span>
+          <h4>Printemps de Bourges</h4>
+          <p>La programmation officielle vient de tomber.</p>
+        </div>
+      </div>
+
+      <!-- DUPLICATION POUR DÉFILEMENT CONTINU -->
+      <div class="pub-card">
+        <img src="https://images.unsplash.com/photo-1548625361-188b0244498a?auto=format&fit=crop&w=600&q=80" alt="Cathédrale Bourges">
+        <div class="pub-info">
+          <span class="pub-tag">PATRIMOINE</span>
+          <h4>Cathédrale Saint-Étienne</h4>
+          <p>Illuminations magiques ce soir sur le parvis !</p>
+        </div>
+      </div>
+
+      <div class="pub-card">
+        <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=600&q=80" alt="Bourges Foot 18">
+        <div class="pub-info">
+          <span class="pub-tag sport">BOURGES FOOT 18</span>
+          <h4>Victoire 3-1 à domicile !</h4>
+          <p>Le BF18 conserve la tête du classement.</p>
+        </div>
+      </div>
+
+      <div class="pub-card">
+        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80" alt="Soirée Bourges">
+        <div class="pub-info">
+          <span class="pub-tag soiree">SORTIES</span>
+          <h4>Printemps de Bourges</h4>
+          <p>La programmation officielle vient de tomber.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE D'AUTHENTIFICATION GOOGLE ET EMAIL -->
+  <div id="auth-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <button id="close-modal" class="modal-close">&times;</button>
+      <h3>Connexion au compte Google</h3>
+      <p class="modal-desc">Entrez vos identifiants pour vous connecter avec votre compte Google à Bourges.</p>
+
+      <form id="google-login-form">
+        <div class="form-group">
+          <label for="google-name">Votre Nom & Prénom Google :</label>
+          <input type="text" id="google-name" placeholder="Ex: Marc Lavoine" required>
+        </div>
+        <div class="form-group">
+          <label for="google-email">Adresse E-mail Google :</label>
+          <input type="email" id="google-email" placeholder="Ex: mon.compte@gmail.com" required>
+        </div>
+        
+        <button type="submit" class="btn-google">
+          <svg width="20" height="20" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+          </svg>
+          Se connecter avec ce compte Google
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FORMULAIRE DE PUBLICATION D'ARTICLE -->
+  <section id="section-form" class="form-container hidden">
+    <div class="form-header">
+      <h3>✍️ Partager un nouveau potin à Bourges</h3>
+      <button id="close-form" class="btn-close">&times;</button>
+    </div>
+
+    <form id="potin-form">
+      <div class="form-group">
+        <label for="potin-title">Titre de votre potin :</label>
+        <input type="text" id="potin-title" placeholder="Ex: Vidéo en direct du centre-ville ce soir !" required>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="potin-category">Catégorie :</label>
+          <select id="potin-category" required>
+            <option value="fetes">Fêtes & Festivals</option>
+            <option value="sport">Sport (Bourges Foot...)</option>
+            <option value="blog">Blog / Vie locale</option>
+            <option value="forum">Forum / Entraide</option>
+            <option value="soirees">Soirées / Sorties</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="potin-media-type">Type de média :</label>
+          <select id="potin-media-type">
+            <option value="none">Aucun</option>
+            <option value="image">📷 Photo (depuis téléphone / PC)</option>
+            <option value="video">🎥 Vidéo (depuis téléphone / PC)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Champ Photo -->
+      <div id="media-image-group" class="form-group hidden">
+        <label for="potin-image-file">📷 Choisir une photo :</label>
+        <input type="file" id="potin-image-file" accept="image/*">
+      </div>
+
+      <!-- Champ Vidéo -->
+      <div id="media-video-group" class="form-group hidden">
+        <label for="potin-video-file">🎥 Choisir une vidéo :</label>
+        <input type="file" id="potin-video-file" accept="video/*">
+      </div>
+
+      <!-- Zone d'aperçu du média -->
+      <div id="media-preview-container" class="preview-box hidden">
+        <p>Aperçu du média :</p>
+        <div class="preview-wrapper">
+          <img id="image-preview" src="" alt="Aperçu Photo" class="hidden">
+          <video id="video-preview" controls autoplay muted loop playsinline class="hidden"></video>
+          <button type="button" id="remove-preview-btn" class="btn-remove">&times;</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="potin-content">Description / Détails du potin :</label>
+        <textarea id="potin-content" rows="4" placeholder="Expliquez ce qu'il se passe..." required></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary full-width">📱 Publier le potin</button>
+    </form>
+  </section>
+
+  <!-- LAYOUT PRINCIPAL -->
+  <main class="main-layout">
+    <section class="feed-section">
+      <h2 id="category-title">Tous les potins</h2>
+      <div id="potins-list" class="potins-grid"></div>
+    </section>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="widget">
+        <h3>🔥 Tendances à Bourges</h3>
+        <ul class="hashtags-list">
+          <li><strong>#BourgesFoot18</strong> En route vers la victoire !</li>
+          <li><strong>#CathédraleBourges</strong> Beauté architecturale.</li>
+          <li><strong>#PrintempsDeBourges</strong> Les préventes sont ouvertes.</li>
+          <li><strong>#AvaricumBourges</strong> Les commerces du centre.</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- LIGHTBOX POUR AGRANDIR LES PHOTOS -->
+  <div id="lightbox" class="lightbox-overlay hidden">
+    <button id="lightbox-close" class="lightbox-close">&times;</button>
+    <img id="lightbox-img" src="" alt="Photo agrandie">
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
